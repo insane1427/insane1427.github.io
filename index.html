@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ehsanul Haque Sanny — Canadian University of Bangladesh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --green: #5ce61c;
+      --green-bright: #74ff33;
+      --green-dim: rgba(92, 230, 28, 0.16);
+      --green-border: rgba(92, 230, 28, 0.28);
+      --card-bg: rgba(8, 12, 10, 0.64);
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f3f6f4;
+      --text-muted: #9ca8a0;
+      --text-dim: #6f7c74;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      width: 100%;
+      background-color: #030504;
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      overscroll-behavior: none;
+      line-height: 1.5;
+    }
+
+    /* Fixed full-viewport scroll animation canvas */
+    #canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: block;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .canvas-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 40%, rgba(3, 6, 4, 0.2) 0%, rgba(3, 6, 4, 0.6) 100%);
+    }
+
+    .page-content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .glass {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .glass-green {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--green-border);
+      border-radius: 12px;
+    }
+
+    .accent {
+      color: var(--green);
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(5, 8, 6, 0.74);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 20px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.96rem;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .logo-mark {
+      color: var(--green);
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    nav a {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--green);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: #050a03;
+      box-shadow: 0 0 22px rgba(92, 230, 28, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--green-bright);
+      box-shadow: 0 0 28px rgba(92, 230, 28, 0.45);
+    }
+
+    .btn-outline {
+      background: rgba(8, 12, 10, 0.65);
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .btn-nav {
+      padding: 9px 16px;
+      background: rgba(8, 12, 10, 0.75);
+      color: var(--text);
+      border: 1px solid var(--green-border);
+      font-size: 0.74rem;
+      white-space: nowrap;
+    }
+
+    .btn-nav:hover {
+      background: var(--green-dim);
+      color: var(--green);
+    }
+
+    section {
+      padding: 72px 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 40px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: rgba(92, 230, 28, 0.1);
+      border: 1px solid var(--green-border);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--green);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.45rem);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+
+    .hero p {
+      max-width: 540px;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .socials {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 10px;
+    }
+
+    .social-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s, transform 0.18s;
+    }
+
+    .social-btn:hover {
+      border-color: var(--green);
+      color: var(--green);
+      transform: translateY(-2px);
+    }
+
+    .social-btn svg {
+      width: 17px;
+      height: 17px;
+      display: block;
+    }
+
+    /* Hero Right HUD Stack */
+    .hud-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hud-card {
+      padding: 16px 18px;
+    }
+
+    .hud-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .status-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+      flex-shrink: 0;
+    }
+
+    .code-block {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      line-height: 1.6;
+      color: #c8d6cd;
+      overflow-x: auto;
+    }
+
+    /* Identity Strip */
+    .stats-section {
+      padding: 20px 0 40px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .stat-card {
+      padding: 18px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .stat-card:hover {
+      border-color: var(--green-border);
+      transform: translateY(-2px);
+    }
+
+    .stat-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: rgba(92, 230, 28, 0.1);
+      border: 1px solid var(--green-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--green);
+      flex-shrink: 0;
+    }
+
+    .stat-icon svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .stat-value {
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .about-body {
+      padding: 32px;
+    }
+
+    .about-body p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin: 14px 0 20px;
+    }
+
+    .about-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .about-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: #d6e0da;
+    }
+
+    .about-list li::before {
+      content: "›";
+      color: var(--green);
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .about-info {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .info-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+
+    .info-row span:first-child {
+      color: var(--text-muted);
+    }
+
+    .info-row span:last-child,
+    .info-row a {
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      text-align: right;
+    }
+
+    .info-row a:hover {
+      color: var(--green);
+    }
+
+    .exp-banner {
+      padding: 16px 18px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(92, 230, 28, 0.14), rgba(8, 12, 10, 0.8));
+      border: 1px solid var(--green-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.84rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* Social Profiles Grid */
+    .profiles-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .profile-card {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .profile-card:hover {
+      border-color: var(--green-border);
+      transform: translateY(-3px);
+    }
+
+    .profile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .profile-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(92, 230, 28, 0.1);
+      border: 1px solid var(--green-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--green);
+    }
+
+    .profile-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .profile-platform {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--green);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .profile-handle {
+      font-size: 1rem;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .profile-url {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      word-break: break-all;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .contact-info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .contact-item {
+      padding: 16px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s ease;
+    }
+
+    .contact-item:hover {
+      border-color: var(--green-border);
+    }
+
+    .contact-item-label {
+      font-size: 0.7rem;
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+
+    .contact-item-val {
+      font-size: 0.84rem;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .contact-form {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--green);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .form-status {
+      font-size: 0.8rem;
+      color: var(--green);
+    }
+
+    /* Footer */
+    footer {
+      background: rgba(5, 8, 6, 0.82);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 44px 0 24px;
+      margin-top: 40px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+      gap: 28px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-brand p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 12px 0 16px;
+      max-width: 300px;
+    }
+
+    .footer-col h4 {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--green);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-col a {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover {
+      color: var(--text);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 20px;
+      font-size: 0.76rem;
+      color: var(--text-dim);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid,
+      .profiles-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      nav {
+        display: none;
+      }
+
+      .stats-grid,
+      .profiles-grid,
+      .contact-info-grid,
+      .form-row,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+  <div class="canvas-scrim"></div>
+
+  <div class="page-content">
+    <header>
+      <div class="container nav-inner">
+        <a href="#home" class="logo">
+          <span class="logo-mark">&lt;/&gt;</span>
+          <span>EHSANUL HAQUE SANNY</span>
+        </a>
+        <nav>
+          <a href="#home" class="active">HOME</a>
+          <a href="#about">ABOUT</a>
+          <a href="#profiles">PROFILES</a>
+          <a href="#contact">CONTACT</a>
+        </nav>
+        <a href="#contact" class="btn btn-nav">CONNECT →</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section id="home" class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="hero-badge">● UNIVERSITY STUDENT • CANADIAN UNIVERSITY OF BANGLADESH</div>
+            <h1>
+              EHSANUL HAQUE<br />
+              <span class="accent">SANNY</span>
+            </h1>
+            <p>
+              University Student at Canadian University of Bangladesh. Crafting a modern digital presence with clean design, technology, and continuous learning.
+            </p>
+            <div class="hero-actions">
+              <a href="#profiles" class="btn btn-primary">VIEW PROFILES →</a>
+              <a href="#about" class="btn btn-outline">ABOUT ME</a>
+            </div>
+            <div class="socials">
+              <span>FIND ME ON</span>
+              <div class="social-links">
+                <a href="https://github.com/insane" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub" title="GitHub: @insane">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                </a>
+                <a href="https://www.instagram.com/insanekhan_07/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram" title="Instagram: @insanekhan_07">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/ehsanul-haque-sanny-62070441a/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn" title="LinkedIn: Ehsanul Haque Sanny">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                </a>
+                <a href="https://wa.me/insane_072714?s=t" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="WhatsApp" title="WhatsApp: insane_072714">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m5.81 14.08c-.24.69-1.42 1.31-1.97 1.39-.5.07-1.14.1-1.84-.12-.42-.14-.97-.32-1.67-.62-2.94-1.27-4.86-4.23-5.01-4.43-.14-.2-1.2-1.59-1.2-3.04 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.78-.37.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.83 2.04.9 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.56.34.08.13.08.73-.17 1.42z"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="hud-stack">
+            <div class="glass-green hud-card">
+              <div class="hud-label">
+                <span>ACADEMIC STATUS</span>
+                <span class="accent">ACTIVE</span>
+              </div>
+              <div class="status-row">
+                <span class="status-dot"></span>
+                <span>University Student</span>
+              </div>
+              <div class="status-sub">Canadian University of Bangladesh</div>
+            </div>
+
+            <div class="glass hud-card">
+              <div class="hud-label">
+                <span>PROFILE SNIPPET</span>
+                <span>identity.ts</span>
+              </div>
+              <pre class="code-block">const profile = {
+  name: "Ehsanul Haque Sanny",
+  institution: "Canadian University of Bangladesh",
+  status: "University Student",
+  github: "@insane",
+  instagram: "@insanekhan_07"
+};</pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUICK IDENTITY STRIP -->
+      <section class="stats-section">
+        <div class="container stats-grid">
+          <a href="https://github.com/insane" target="_blank" rel="noopener noreferrer" class="glass stat-card">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            </div>
+            <div>
+              <div class="stat-value">@insane</div>
+              <div class="stat-label">GitHub</div>
+            </div>
+          </a>
+
+          <a href="https://www.instagram.com/insanekhan_07/" target="_blank" rel="noopener noreferrer" class="glass stat-card">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </div>
+            <div>
+              <div class="stat-value">@insanekhan_07</div>
+              <div class="stat-label">Instagram</div>
+            </div>
+          </a>
+
+          <a href="https://www.linkedin.com/in/ehsanul-haque-sanny-62070441a/" target="_blank" rel="noopener noreferrer" class="glass stat-card">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </div>
+            <div>
+              <div class="stat-value">Ehsanul Haque Sanny</div>
+              <div class="stat-label">LinkedIn</div>
+            </div>
+          </a>
+
+          <a href="https://wa.me/insane_072714?s=t" target="_blank" rel="noopener noreferrer" class="glass stat-card">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m5.81 14.08c-.24.69-1.42 1.31-1.97 1.39-.5.07-1.14.1-1.84-.12-.42-.14-.97-.32-1.67-.62-2.94-1.27-4.86-4.23-5.01-4.43-.14-.2-1.2-1.59-1.2-3.04 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.78-.37.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.83 2.04.9 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.56.34.08.13.08.73-.17 1.42z"/></svg>
+            </div>
+            <div>
+              <div class="stat-value">insane_072714</div>
+              <div class="stat-label">WhatsApp</div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about">
+        <div class="container about-grid">
+          <div class="glass about-body">
+            <div class="eyebrow">ABOUT ME</div>
+            <h2>Student &amp; Digital Creator</h2>
+            <p>
+              I am Ehsanul Haque Sanny, a University Student at Canadian University of Bangladesh. I focus on building a clean, modern digital presence while exploring technology and creative web experiences.
+            </p>
+            <ul class="about-list">
+              <li>University Student at Canadian University of Bangladesh</li>
+              <li>Active on GitHub, Instagram, LinkedIn, and WhatsApp</li>
+              <li>Focused on modern UI/UX and clean digital identity</li>
+            </ul>
+            <a href="#profiles" class="btn btn-outline">EXPLORE PROFILES →</a>
+          </div>
+
+          <div class="glass about-info">
+            <div class="info-rows">
+              <div class="info-row">
+                <span>Full Name:</span>
+                <span>Ehsanul Haque Sanny</span>
+              </div>
+              <div class="info-row">
+                <span>Status:</span>
+                <span class="accent">University Student</span>
+              </div>
+              <div class="info-row">
+                <span>Institution:</span>
+                <span>Canadian University of Bangladesh</span>
+              </div>
+              <div class="info-row">
+                <span>GitHub:</span>
+                <a href="https://github.com/insane" target="_blank" rel="noopener noreferrer">@insane</a>
+              </div>
+              <div class="info-row">
+                <span>Instagram:</span>
+                <a href="https://www.instagram.com/insanekhan_07/" target="_blank" rel="noopener noreferrer">@insanekhan_07</a>
+              </div>
+            </div>
+            <div class="exp-banner">
+              <span>CANADIAN UNIVERSITY OF BANGLADESH</span>
+              <span class="accent">▲</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFILES -->
+      <section id="profiles">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="eyebrow">SOCIAL &amp; PROFESSIONAL PROFILES</div>
+              <h2>Connect With Me</h2>
+            </div>
+          </div>
+
+          <div class="profiles-grid">
+            <a href="https://github.com/insane" target="_blank" rel="noopener noreferrer" class="glass profile-card">
+              <div class="profile-top">
+                <div class="profile-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                </div>
+                <span class="accent">↗</span>
+              </div>
+              <div>
+                <div class="profile-platform">GitHub</div>
+                <div class="profile-handle">@insane</div>
+                <div class="profile-url">github.com/insane</div>
+              </div>
+            </a>
+
+            <a href="https://www.instagram.com/insanekhan_07/" target="_blank" rel="noopener noreferrer" class="glass profile-card">
+              <div class="profile-top">
+                <div class="profile-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                </div>
+                <span class="accent">↗</span>
+              </div>
+              <div>
+                <div class="profile-platform">Instagram</div>
+                <div class="profile-handle">@insanekhan_07</div>
+                <div class="profile-url">instagram.com/insanekhan_07</div>
+              </div>
+            </a>
+
+            <a href="https://www.linkedin.com/in/ehsanul-haque-sanny-62070441a/" target="_blank" rel="noopener noreferrer" class="glass profile-card">
+              <div class="profile-top">
+                <div class="profile-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                </div>
+                <span class="accent">↗</span>
+              </div>
+              <div>
+                <div class="profile-platform">LinkedIn</div>
+                <div class="profile-handle">Ehsanul Haque Sanny</div>
+                <div class="profile-url">linkedin.com/in/ehsanul-haque-sanny-62070441a</div>
+              </div>
+            </a>
+
+            <a href="https://wa.me/insane_072714?s=t" target="_blank" rel="noopener noreferrer" class="glass profile-card">
+              <div class="profile-top">
+                <div class="profile-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m5.81 14.08c-.24.69-1.42 1.31-1.97 1.39-.5.07-1.14.1-1.84-.12-.42-.14-.97-.32-1.67-.62-2.94-1.27-4.86-4.23-5.01-4.43-.14-.2-1.2-1.59-1.2-3.04 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.78-.37.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.83 2.04.9 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.56.34.08.13.08.73-.17 1.42z"/></svg>
+                </div>
+                <span class="accent">↗</span>
+              </div>
+              <div>
+                <div class="profile-platform">WhatsApp</div>
+                <div class="profile-handle">insane_072714</div>
+                <div class="profile-url">wa.me/insane_072714?s=t</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact">
+        <div class="container contact-grid">
+          <div>
+            <div class="eyebrow">LET'S CONNECT</div>
+            <h2>Get In Touch</h2>
+            <p style="color: var(--text-muted); margin-top: 10px; font-size: 0.92rem;">
+              Feel free to reach out through any of my social profiles or send a direct message below.
+            </p>
+
+            <div class="contact-info-grid">
+              <a href="https://github.com/insane" target="_blank" rel="noopener noreferrer" class="glass contact-item">
+                <div class="contact-item-label">GitHub</div>
+                <div class="contact-item-val">github.com/insane</div>
+              </a>
+              <a href="https://www.instagram.com/insanekhan_07/" target="_blank" rel="noopener noreferrer" class="glass contact-item">
+                <div class="contact-item-label">Instagram</div>
+                <div class="contact-item-val">@insanekhan_07</div>
+              </a>
+              <a href="https://www.linkedin.com/in/ehsanul-haque-sanny-62070441a/" target="_blank" rel="noopener noreferrer" class="glass contact-item">
+                <div class="contact-item-label">LinkedIn</div>
+                <div class="contact-item-val">Ehsanul Haque Sanny</div>
+              </a>
+              <a href="https://wa.me/insane_072714?s=t" target="_blank" rel="noopener noreferrer" class="glass contact-item">
+                <div class="contact-item-label">WhatsApp</div>
+                <div class="contact-item-val">insane_072714</div>
+              </a>
+            </div>
+          </div>
+
+          <form class="glass contact-form" id="contactForm">
+            <div class="form-row">
+              <input type="text" placeholder="Your Name" required />
+              <input type="email" placeholder="Your Email" required />
+            </div>
+            <input type="text" placeholder="Subject" required />
+            <textarea placeholder="Your Message" required></textarea>
+            <div class="form-actions">
+              <span class="form-status" id="formStatus"></span>
+              <button type="submit" class="btn btn-primary">SEND MESSAGE →</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="#home" class="logo">
+              <span class="logo-mark">&lt;/&gt;</span>
+              <span>EHSANUL HAQUE SANNY</span>
+            </a>
+            <p>University Student at Canadian University of Bangladesh.</p>
+            <div class="social-links">
+              <a href="https://github.com/insane" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              </a>
+              <a href="https://www.instagram.com/insanekhan_07/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              </a>
+              <a href="https://www.linkedin.com/in/ehsanul-haque-sanny-62070441a/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+              </a>
+              <a href="https://wa.me/insane_072714?s=t" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="WhatsApp">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m5.81 14.08c-.24.69-1.42 1.31-1.97 1.39-.5.07-1.14.1-1.84-.12-.42-.14-.97-.32-1.67-.62-2.94-1.27-4.86-4.23-5.01-4.43-.14-.2-1.2-1.59-1.2-3.04 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.78-.37.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.83 2.04.9 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.56.34.08.13.08.73-.17 1.42z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Navigation</h4>
+            <ul>
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#profiles">Profiles</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Profiles</h4>
+            <ul>
+              <li><a href="https://github.com/insane" target="_blank" rel="noopener noreferrer">GitHub (@insane)</a></li>
+              <li><a href="https://www.instagram.com/insanekhan_07/" target="_blank" rel="noopener noreferrer">Instagram (@insanekhan_07)</a></li>
+              <li><a href="https://www.linkedin.com/in/ehsanul-haque-sanny-62070441a/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+              <li><a href="https://wa.me/insane_072714?s=t" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Academic</h4>
+            <ul>
+              <li><a href="#about">Canadian University of Bangladesh</a></li>
+              <li><a href="#about">University Student</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 Ehsanul Haque Sanny. All rights reserved.</span>
+          <span>Canadian University of Bangladesh</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      // Smooth Scroll Frame Animation
+      const FRAME_COUNT = 96;
+      const EASE = 0.12;
+      const canvas = document.getElementById("canvas");
+      const ctx = canvas.getContext("2d", { alpha: false });
+
+      const frames = new Array(FRAME_COUNT);
+      let targetFrame = 0;
+      let currentFrame = 0;
+      let lastDrawnIndex = -1;
+      let viewWidth = 0;
+      let viewHeight = 0;
+
+      const frameSrc = (index) =>
+        `frames/ezgif-frame-${String(index + 1).padStart(3, "0")}.jpg`;
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        viewWidth = window.innerWidth;
+        viewHeight = window.innerHeight;
+        canvas.width = Math.round(viewWidth * dpr);
+        canvas.height = Math.round(viewHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        lastDrawnIndex = -1;
+        drawFrame(Math.round(currentFrame));
+      }
+
+      function drawFrame(index) {
+        const clamped = Math.max(0, Math.min(FRAME_COUNT - 1, index));
+        const img = frames[clamped];
+        if (!img || !img.complete || img.naturalWidth === 0) return;
+
+        const imgAspect = img.naturalWidth / img.naturalHeight;
+        const viewAspect = viewWidth / viewHeight;
+
+        let drawW, drawH, offsetX, offsetY;
+        if (viewAspect > imgAspect) {
+          drawW = viewWidth;
+          drawH = viewWidth / imgAspect;
+          offsetX = 0;
+          offsetY = (viewHeight - drawH) * 0.5;
+        } else {
+          drawH = viewHeight;
+          drawW = viewHeight * imgAspect;
+          offsetX = (viewWidth - drawW) * 0.5;
+          offsetY = 0;
+        }
+
+        ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+        lastDrawnIndex = clamped;
+      }
+
+      function updateTargetFromScroll() {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+        const clamped = Math.max(0, Math.min(1, progress));
+        targetFrame = clamped * (FRAME_COUNT - 1);
+      }
+
+      function tick() {
+        const diff = targetFrame - currentFrame;
+        if (Math.abs(diff) > 0.001) {
+          currentFrame += diff * EASE;
+        } else {
+          currentFrame = targetFrame;
+        }
+
+        const index = Math.round(currentFrame);
+        if (index !== lastDrawnIndex) {
+          drawFrame(index);
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      for (let i = 0; i < FRAME_COUNT; i++) {
+        const img = new Image();
+        img.decoding = "async";
+        img.src = frameSrc(i);
+        img.onload = () => {
+          if (i === 0 && lastDrawnIndex === -1) {
+            drawFrame(0);
+          }
+        };
+        frames[i] = img;
+      }
+
+      window.addEventListener("scroll", updateTargetFromScroll, { passive: true });
+      window.addEventListener("resize", resizeCanvas);
+
+      resizeCanvas();
+      updateTargetFromScroll();
+      requestAnimationFrame(tick);
+
+      // Form Feedback
+      const contactForm = document.getElementById("contactForm");
+      const formStatus = document.getElementById("formStatus");
+      contactForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        formStatus.textContent = "Message sent! Thank you for reaching out.";
+        contactForm.reset();
+      });
+    })();
+  </script>
+</body>
+</html>
